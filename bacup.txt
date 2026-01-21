@@ -1,0 +1,41 @@
+import requests
+
+# === Replace with your details ===
+CHANNEL_ID = "3020678"
+READ_API_KEY = "FGH0LI5QXNWF9PK7"  # Leave blank if public
+
+url = f"https://api.thingspeak.com/channels/{CHANNEL_ID}/feeds.json"
+params = {
+    "api_key": READ_API_KEY,
+    "results": 1  # Fetch the latest feed only
+}
+
+response = requests.get(url, params=params)
+
+if response.status_code == 200:
+    data = response.json()
+    if data["feeds"]:
+        latest = data["feeds"][-1]
+        sugar = float(latest["field1"])
+        rice = float(latest["field2"])
+        Wheat = float(latest["field3"])
+
+        print("Latest Grocery Weights:")
+        print(f"  Sugar: {sugar} kg")
+        print(f"  Rice : {rice} kg")
+        print(f"  Wheat : {Wheat} kg")
+    else:
+        print("No data found in channel.")
+else:
+    print(f"Error fetching data: {response.status_code}")
+
+
+
+ok fine
+now lets create a main.py
+with a pyqt6 gui
+which takes data from the thingsspeak cloud
+then update to dataset(add to dataset not repeating date and time)
+then update trainning
+then predict next day, diet check, cost estimator
+update train_data.py, training.py, predict_next_day.py,  diet_check.py, cost_estimator.py as libary kind of files for main.py
